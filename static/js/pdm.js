@@ -190,7 +190,7 @@ App.register('pdm', {
       <label class="field">Properties — one per line, key = value<textarea name="props" rows="4" class="mono" placeholder="unit = °C&#10;range = 0-200&#10;installed = 2026-09-01"></textarea></label>
       <div class="form-grid"><label class="field">Relationship<input name="rel" list="rels" placeholder="e.g. INSTALLED_ON"></label>
       <label class="field">Direction<select name="dir"><option value="out">new node → target</option><option value="in">target → new node</option></select></label></div>
-      <label class="field">Related node id<input name="target" list="gids2" value="${esc(selected || '')}" placeholder="e.g. BIY-L03"></label>
+      <label class="field">Related node id<input name="target" list="gids2" value="${esc(selected || '')}" placeholder="e.g. PTA-L03"></label>
       ${labelOpts()}<datalist id="rels">${Object.keys(stats.rels).map(r => `<option value="${r}">`).join('')}</datalist><datalist id="gids2">${App.$('#gids').innerHTML}</datalist>`,
       { ok: 'Add node', onOk: async m => {
         const v = k => App.$(`[name=${k}]`, m).value.trim();
@@ -204,7 +204,7 @@ App.register('pdm', {
     App.$('#gimp').onclick = () => App.modal('Import nodes & relationships', `
       <p class="small muted">Paste JSON with <code>nodes</code> and <code>edges</code>, or choose a file. Existing ids are merged.</p>
       <input type="file" accept=".json,application/json" name="file">
-      <textarea name="json" rows="12" class="mono">${esc(JSON.stringify({ nodes: [{ id: 'SEN-BIY-L03-GO-Z2', label: 'Sensor', name: 'BIY-L03 gel oven zone 2 thermocouple', props: { unit: '°C', type: 'K-type' } }, { id: 'WO-2026-0931', label: 'WorkOrder', name: 'Recalibrate BIY-L03 gel oven zone 2', props: { status: 'open', priority: 'high' } }], edges: [{ source: 'SEN-BIY-L03-GO-Z2', target: 'BIY-L03:gel_oven_temp', rel: 'MEASURES' }, { source: 'WO-2026-0931', target: 'SEN-BIY-L03-GO-Z2', rel: 'TARGETS' }] }, null, 2))}</textarea>`,
+      <textarea name="json" rows="12" class="mono">${esc(JSON.stringify({ nodes: [{ id: 'SEN-PTA-L03-GO-Z2', label: 'Sensor', name: 'PTA-L03 gel oven zone 2 thermocouple', props: { unit: '°C', type: 'K-type' } }, { id: 'WO-2026-0931', label: 'WorkOrder', name: 'Recalibrate PTA-L03 gel oven zone 2', props: { status: 'open', priority: 'high' } }], edges: [{ source: 'SEN-PTA-L03-GO-Z2', target: 'PTA-L03:gel_oven_temp', rel: 'MEASURES' }, { source: 'WO-2026-0931', target: 'SEN-PTA-L03-GO-Z2', rel: 'TARGETS' }] }, null, 2))}</textarea>`,
       { ok: 'Import', onMount: m => { App.$('[name=file]', m).onchange = async e => { const f = e.target.files[0]; if (f) App.$('[name=json]', m).value = await f.text(); }; },
         onOk: async m => { const r = await App.api('/graph/import', { method: 'POST', body: JSON.parse(App.$('[name=json]', m).value) }); App.toast(`Imported ${r.nodes} nodes, ${r.edges} relationships${r.errors.length ? ` (${r.errors.length} skipped)` : ''}`); setTimeout(() => location.reload(), 600); } });
     App.$('#glegend').onchange = e => { const c = e.target.closest('[data-l]'); if (!c) return; c.checked ? labels.add(c.dataset.l) : labels.delete(c.dataset.l); load(); };

@@ -45,7 +45,7 @@ class Graph:
         with _lock:
             if GRAPH_PATH.exists():
                 try:
-                    data = json.loads(GRAPH_PATH.read_text())
+                    data = json.loads(GRAPH_PATH.read_text(encoding="utf-8"))
                     self.nodes = {n["id"]: n for n in data["nodes"]}
                     self.edges = {e["id"]: e for e in data["edges"]}
                     return
@@ -57,7 +57,8 @@ class Graph:
     def save(self) -> None:
         with _lock:
             self.updated = time.time()
-            GRAPH_PATH.write_text(json.dumps({"nodes": list(self.nodes.values()), "edges": list(self.edges.values())}))
+            GRAPH_PATH.write_text(json.dumps({"nodes": list(self.nodes.values()), "edges": list(self.edges.values())},
+                                             indent=2, ensure_ascii=False), encoding="utf-8")
 
     # ------------------------------------------------------------ mutation
     def add_node(self, id: str, label: str, name: str | None = None, save=False, **props) -> dict:
@@ -164,7 +165,7 @@ class Graph:
     # ------------------------------------------------------------ seed
     def seed(self, sim) -> None:
         self.nodes, self.edges = {}, {}
-        self.add_node("PLATFORM", "Platform", "ItZorix Industrial AI Platform", customer="Lalan Rubbers (Pvt) Ltd")
+        self.add_node("PLATFORM", "Platform", "itZorix Industrial AI Platform", customer="Demo Glove Co.")
         for pr in ("Nitrile examination glove", "Latex examination glove"):
             self.add_node("PROD-" + pr.split()[0].upper(), "Product", pr)
         for pt in PROCESS_PARAMS:

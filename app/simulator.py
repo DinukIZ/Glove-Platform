@@ -5,14 +5,14 @@ integrations are wired. Replace `Simulator.tick()` inputs with MQTT/OPC-UA/REST 
 everything downstream (historian, health, RAG, graph) reads the same tables.
 
 Built-in scenarios (so the dashboards and the assistant have something real to find):
-  * BIY-L03  gel oven drifting hot (+7..9 °C)      -> finger & stripping damage rise
-  * KAT-L02  latex dip tank pH falling (~9.75)     -> scum & dirt rise
-  * AWI-L02  former chain speed running high       -> bead damage rise
-  * AWI-L06-B-ACT2  servo actuator wear            -> response time trending to failure
-  * BIY-L05-A-IP2-C3  camera dropping frames
-  * KAT-L04-A-EDGE  Jetson running hot, inference latency up
-  * KAT-L01-B-IP1-C2  camera offline (last 30 min)
-  * BIY-L07  in planned maintenance
+  * PTA-L03  gel oven drifting hot (+7..9 °C)      -> finger & stripping damage rise
+  * PTB-L02  latex dip tank pH falling (~9.75)     -> scum & dirt rise
+  * PTC-L02  former chain speed running high       -> bead damage rise
+  * PTC-L06-B-ACT2  servo actuator wear            -> response time trending to failure
+  * PTA-L05-A-IP2-C3  camera dropping frames
+  * PTB-L04-A-EDGE  Jetson running hot, inference latency up
+  * PTB-L01-B-IP1-C2  camera offline (last 30 min)
+  * PTA-L07  in planned maintenance
 """
 from __future__ import annotations
 
@@ -81,9 +81,9 @@ class Simulator:
             if lid not in self.state:
                 self.state[lid] = {"status": "running", "mode": "inspect_reject", "notes": [], "product": self.lines[lid]["product"]}
                 changed = True
-        if self.state.get("BIY-L07", {}).get("_seeded") is None:
-            self.state["BIY-L07"].update({"status": "maintenance", "_seeded": True})
-            self.state["BIY-L07"]["notes"].append({"ts": int(time.time()), "text": "Planned former cleaning & chain inspection"})
+        if self.state.get("PTA-L07", {}).get("_seeded") is None:
+            self.state["PTA-L07"].update({"status": "maintenance", "_seeded": True})
+            self.state["PTA-L07"]["notes"].append({"ts": int(time.time()), "text": "Planned former cleaning & chain inspection"})
             changed = True
         if changed:
             store.save_state(self.state)
@@ -131,15 +131,15 @@ class Simulator:
         seed = (hash(lid + pid) % 1000) / 1000.0
         v = sp + p["noise"] * 0.8 * math.sin(ts / 1800.0 + seed * 6.28)
         # scenarios
-        if lid == "BIY-L03" and pid == "gel_oven_temp":
+        if lid == "PTA-L03" and pid == "gel_oven_temp":
             ramp = min(1.0, max(0.0, (h + 6) / 3.0))  # starts 6h before t0, ramps over 3h
             v += ramp * (7.5 + 1.5 * math.sin(ts / 900))
-        if lid == "KAT-L02" and pid == "dip_tank_ph":
+        if lid == "PTB-L02" and pid == "dip_tank_ph":
             ramp = min(1.0, max(0.0, (h + 4) / 2.0))
             v -= ramp * 0.45
-        if lid == "AWI-L02" and pid == "conveyor_speed":
+        if lid == "PTC-L02" and pid == "conveyor_speed":
             v += 2.6 * max(0.0, math.sin(ts / 5400.0))  # intermittent overspeed
-        if lid == "AWI-L05" and pid == "curing_oven_temp" and -30 < h < -18:
+        if lid == "PTC-L05" and pid == "curing_oven_temp" and -30 < h < -18:
             v += 8.0  # historical excursion yesterday
         if noise:
             v += self.rng.gauss(0, p["noise"] * 0.5)
@@ -167,7 +167,7 @@ class Simulator:
             temp = 58 + 8 * o + r.gauss(0, 1.2) - (10 if idle else 0)
             util = (8 if idle else 62 + 15 * o) + r.gauss(0, 3)
             inf = 18 + 6 * o + r.gauss(0, 1)
-            if did == "KAT-L04-A-EDGE":
+            if did == "PTB-L04-A-EDGE":
                 temp += min(22, max(0, (h + 10) * 1.6))
                 inf += max(0, temp - 80) * 1.8
             return {"gpu_temp": round(temp, 1), "gpu_util": round(min(100, max(0, util)), 1),
@@ -176,19 +176,19 @@ class Simulator:
         if t == "camera":
             fps = (0 if idle else 60 - 2 * o) + r.gauss(0, 0.6)
             drop = max(0, 0.15 + 0.2 * o + r.gauss(0, 0.05))
-            if did == "BIY-L05-A-IP2-C3":
+            if did == "PTA-L05-A-IP2-C3":
                 drop += min(4.5, max(0, (h + 8) * 0.35))
                 fps -= drop * 4
             vals = {"fps": round(max(0, fps), 1), "dropped_pct": round(drop, 2),
                     "sensor_temp": round(44 + 8 * o + r.gauss(0, 0.8), 1)}
-            if did == "KAT-L01-B-IP1-C2" and h > -0.5:
+            if did == "PTB-L01-B-IP1-C2" and h > -0.5:
                 vals = {"fps": 0.0, "dropped_pct": 100.0, "sensor_temp": 0.0, "_offline": True}
             return vals
         if t == "actuator":
             wear = 0.004 + 0.02 * o
             resp = 26 + 6 * o + wear * (h + BACKFILL_HOURS) + r.gauss(0, 0.8)
             cur = 2.2 + 0.4 * o + r.gauss(0, 0.05)
-            if did == "AWI-L06-B-ACT2":
+            if did == "PTC-L06-B-ACT2":
                 resp += max(0, (h + 72)) * 0.22
                 cur += max(0, (h + 72)) * 0.009
             return {"response_ms": round(min(80, resp), 2), "current_a": round(min(5, cur), 3)}
@@ -228,7 +228,7 @@ class Simulator:
                 proc = {p["id"]: self.process_value(lid, p["id"], ts) for p in PROCESS_PARAMS}
                 for pid, v in proc.items():
                     proc_rows.append((its, lid, pid, v))
-                if lid == "BIY-L07" and ts > now - 5 * 3600:
+                if lid == "PTA-L07" and ts > now - 5 * 3600:
                     continue  # maintenance window
                 rates = self.defect_rates(lid, proc)
                 for u in self.units_of(lid):
@@ -251,7 +251,7 @@ class Simulator:
         store.exec_many("INSERT INTO defects VALUES(?,?,?,?,?,?,?)", def_rows)
         store.exec_many("INSERT INTO health VALUES(?,?,?,?)", health_rows)
         store.execute("INSERT INTO alarms(ts,severity,source,kind,message) VALUES(?,?,?,?,?)",
-                      (int(now - 26 * 3600), "warning", "AWI-L05", "process",
+                      (int(now - 26 * 3600), "warning", "PTC-L05", "process",
                        "Curing oven temperature excursion +8 °C (resolved)"))
         store.meta_set("backfilled", "1")
 

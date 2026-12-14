@@ -1,116 +1,116 @@
 {
-  "AWI-L01": {
+  "PTA-L01": {
     "status": "running",
     "mode": "inspect_reject",
     "notes": [],
     "product": "Nitrile examination glove"
   },
-  "AWI-L02": {
+  "PTA-L02": {
     "status": "running",
     "mode": "inspect_reject",
     "notes": [],
     "product": "Nitrile examination glove"
   },
-  "AWI-L03": {
+  "PTA-L03": {
     "status": "running",
     "mode": "inspect_reject",
     "notes": [],
     "product": "Latex examination glove"
   },
-  "AWI-L04": {
+  "PTA-L04": {
     "status": "running",
     "mode": "inspect_reject",
     "notes": [],
     "product": "Nitrile examination glove"
   },
-  "AWI-L05": {
+  "PTA-L05": {
     "status": "running",
     "mode": "inspect_reject",
     "notes": [],
     "product": "Nitrile examination glove"
   },
-  "AWI-L06": {
+  "PTA-L06": {
     "status": "running",
     "mode": "inspect_reject",
     "notes": [],
     "product": "Latex examination glove"
   },
-  "AWI-L07": {
-    "status": "running",
-    "mode": "inspect_reject",
-    "notes": [],
-    "product": "Nitrile examination glove"
-  },
-  "KAT-L01": {
-    "status": "running",
-    "mode": "inspect_reject",
-    "notes": [],
-    "product": "Nitrile examination glove"
-  },
-  "KAT-L02": {
-    "status": "running",
-    "mode": "inspect_reject",
-    "notes": [],
-    "product": "Nitrile examination glove"
-  },
-  "KAT-L03": {
-    "status": "running",
-    "mode": "inspect_reject",
-    "notes": [],
-    "product": "Latex examination glove"
-  },
-  "KAT-L04": {
-    "status": "running",
-    "mode": "inspect_reject",
-    "notes": [],
-    "product": "Nitrile examination glove"
-  },
-  "BIY-L01": {
-    "status": "running",
-    "mode": "inspect_reject",
-    "notes": [],
-    "product": "Nitrile examination glove"
-  },
-  "BIY-L02": {
-    "status": "running",
-    "mode": "inspect_reject",
-    "notes": [],
-    "product": "Nitrile examination glove"
-  },
-  "BIY-L03": {
-    "status": "running",
-    "mode": "inspect_reject",
-    "notes": [],
-    "product": "Latex examination glove"
-  },
-  "BIY-L04": {
-    "status": "running",
-    "mode": "inspect_reject",
-    "notes": [],
-    "product": "Nitrile examination glove"
-  },
-  "BIY-L05": {
-    "status": "running",
-    "mode": "inspect_reject",
-    "notes": [],
-    "product": "Nitrile examination glove"
-  },
-  "BIY-L06": {
-    "status": "running",
-    "mode": "inspect_reject",
-    "notes": [],
-    "product": "Latex examination glove"
-  },
-  "BIY-L07": {
+  "PTA-L07": {
     "status": "maintenance",
     "mode": "inspect_reject",
     "notes": [
       {
-        "ts": 1790747827,
+        "ts": 1797223746,
         "text": "Planned former cleaning & chain inspection"
       }
     ],
     "product": "Nitrile examination glove",
     "_seeded": true
+  },
+  "PTB-L01": {
+    "status": "running",
+    "mode": "inspect_reject",
+    "notes": [],
+    "product": "Nitrile examination glove"
+  },
+  "PTB-L02": {
+    "status": "running",
+    "mode": "inspect_reject",
+    "notes": [],
+    "product": "Nitrile examination glove"
+  },
+  "PTB-L03": {
+    "status": "running",
+    "mode": "inspect_reject",
+    "notes": [],
+    "product": "Latex examination glove"
+  },
+  "PTB-L04": {
+    "status": "running",
+    "mode": "inspect_reject",
+    "notes": [],
+    "product": "Nitrile examination glove"
+  },
+  "PTC-L01": {
+    "status": "running",
+    "mode": "inspect_reject",
+    "notes": [],
+    "product": "Nitrile examination glove"
+  },
+  "PTC-L02": {
+    "status": "running",
+    "mode": "inspect_reject",
+    "notes": [],
+    "product": "Nitrile examination glove"
+  },
+  "PTC-L03": {
+    "status": "running",
+    "mode": "inspect_reject",
+    "notes": [],
+    "product": "Latex examination glove"
+  },
+  "PTC-L04": {
+    "status": "running",
+    "mode": "inspect_reject",
+    "notes": [],
+    "product": "Nitrile examination glove"
+  },
+  "PTC-L05": {
+    "status": "running",
+    "mode": "inspect_reject",
+    "notes": [],
+    "product": "Nitrile examination glove"
+  },
+  "PTC-L06": {
+    "status": "running",
+    "mode": "inspect_reject",
+    "notes": [],
+    "product": "Latex examination glove"
+  },
+  "PTC-L07": {
+    "status": "running",
+    "mode": "inspect_reject",
+    "notes": [],
+    "product": "Nitrile examination glove"
   }
 }

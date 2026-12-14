@@ -1,9 +1,9 @@
-"""Plant topology for the ItZorix Industrial AI Platform deployment at Lalan Rubbers.
+"""Plant topology for the itZorix Industrial AI Platform deployment at Demo Glove Co.
 
 Derived from the proposal (section 4.1 Factory Line Configuration):
-    Awissawella (Seethawaka)  5 single-former + 2 double-former = 7 lines
-    Katunayake                0 single-former + 4 double-former = 4 lines
-    Biyagama                  7 single-former + 0 double-former = 7 lines
+    Plant A  7 single-former + 0 double-former = 7 lines
+    Plant B  0 single-former + 4 double-former = 4 lines
+    Plant C  5 single-former + 2 double-former = 7 lines
 
 Per glove-line "unit" (1 for single former, 2 for double former):
     1 NVIDIA Jetson AGX Orin 64GB edge device          -> 24 total
@@ -16,9 +16,9 @@ Per glove-line "unit" (1 for single former, 2 for double former):
 from __future__ import annotations
 
 FACTORIES = [
-    {"id": "AWI", "name": "Awissawella (Seethawaka)", "single": 5, "double": 2},
-    {"id": "KAT", "name": "Katunayake", "single": 0, "double": 4},
-    {"id": "BIY", "name": "Biyagama", "single": 7, "double": 0},
+    {"id": "PTA", "name": "Plant A", "single": 7, "double": 0},
+    {"id": "PTB", "name": "Plant B", "single": 0, "double": 4},
+    {"id": "PTC", "name": "Plant C", "single": 5, "double": 2},
 ]
 
 DEFECT_CLASSES = [
@@ -81,7 +81,7 @@ def build_topology() -> dict:
             n += 1
             line_id = f"{f['id']}-L{n:02d}"
             lines.append({
-                "id": line_id, "factory": f["id"], "name": f"{f['name'].split(' ')[0]} Line {n:02d}",
+                "id": line_id, "factory": f["id"], "name": f"{f['name']} Line {n:02d}",
                 "former": kind, "product": "Nitrile examination glove" if n % 3 else "Latex examination glove",
                 "hmi": f"{line_id}-HMI",
             })

@@ -142,11 +142,11 @@ class Assistant:
     def link(self, q: str) -> dict:
         ql = q.lower()
         ents = {"lines": [], "factories": [], "devices": [], "defects": [], "params": [], "types": set()}
-        for m in re.findall(r"\b(awi|kat|biy)[- ]?l?(\d{1,2})(?:[- ]([ab]))?", ql):
+        for m in re.findall(r"\b(pta|ptb|ptc)[- ]?l?(\d{1,2})(?:[- ]([ab]))?", ql):
             lid = f"{m[0].upper()}-L{int(m[1]):02d}"
             if lid in self.sim.lines:
                 ents["lines"].append(lid)
-        for fid, words in (("AWI", ["awissawella", "seethawaka", "awi"]), ("KAT", ["katunayake", "kat"]), ("BIY", ["biyagama", "biy"])):
+        for fid, words in (("PTA", ["plant a", "pta"]), ("PTB", ["plant b", "ptb"]), ("PTC", ["plant c", "ptc"])):
             for w in words:
                 for m in re.finditer(rf"\b{w}\b(?:\s+line\s+(\d{{1,2}}))?", ql):
                     if m.group(1):
@@ -420,7 +420,7 @@ class Assistant:
         return f"{head}\n\n{body}\n\n_Sources: {refs} · built-in analyst (connect an LLM in Configuration → Assistant for narrative answers)._"
 
     # ------------------------------------------------------------------ LLM providers
-    SYSTEM = ("You are the ItZorix Industrial AI Platform assistant for Lalan Rubbers glove production lines. "
+    SYSTEM = ("You are the itZorix Industrial AI Platform assistant for Demo Glove Co. glove production lines. "
               "Answer questions about sensor/process data, camera-detected defects, edge devices and connected device health, "
               "and predictive maintenance. Use ONLY the provided TOOL RESULT and CONTEXT. Keep numbers exact. Be concise; use "
               "markdown tables/bullets when helpful. Cite sources inline as [S1], [S2]. If the context is insufficient, say so "

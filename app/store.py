@@ -92,11 +92,11 @@ DEFAULT_CONFIG = {
     "plan": {
         "hosting": "A",
         "stages": [
-            {"id": 1, "name": "Pilot implementation", "scope": "One selected production line at the Seethawaka facility",
+            {"id": 1, "name": "Pilot implementation", "scope": "One selected production line at Plant C",
              "status": "complete", "goals": ["Validate AI accuracy, rejection mechanisms and integration",
                                              "Validate historian, ontology data collection and dashboards",
                                              "Confirm operational workflows under real production conditions"]},
-            {"id": 2, "name": "Factory-wide deployment", "scope": "All 18 critical lines at Katunayake, Biyagama and Seethawaka",
+            {"id": 2, "name": "Factory-wide deployment", "scope": "All 18 critical lines at Plants A, B and C",
              "status": "in_progress", "goals": ["Centralized AI inspection and automated rejection across all lines",
                                                 "Historian, dashboards, enterprise reporting and ontology management",
                                                 "Predictive quality analytics for continuous improvement"]},

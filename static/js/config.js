@@ -53,7 +53,7 @@ App.register('config', {
           </div>
         </div>
         <div class="card"><header><h2>Dashboard hosting</h2></header><div class="body grid g2">
-          ${[['A', 'Option A — ItZorix hosted server', 'Dedicated ItZorix-managed server, secure remote access via firewall port configuration and VPN. Manual model retraining by ItZorix.', 'USD 200 / month (storage + web hosting + LLM)'],
+          ${[['A', 'Option A — itZorix hosted server', 'Dedicated itZorix-managed server, secure remote access via firewall port configuration and VPN. Manual model retraining by itZorix.', 'USD 200 / month (storage + web hosting + LLM)'],
              ['B', 'Option B — AWS cloud', 'Scalable, globally accessible hosting on AWS with periodic cloud-based model retraining.', 'USD 1,800 / month AWS + USD 584 / month LLM · USD 6,000 one-time local image storage']].map(([k, t, d, c]) =>
             `<label class="option ${p.hosting === k ? 'sel' : ''}"><input type="radio" name="host" value="${k}" data-k="plan.hosting" ${p.hosting === k ? 'checked' : ''}><div><b>${t}</b><div class="small muted" style="margin:4px 0">${d}</div><div class="small">${c}</div></div></label>`).join('')}
         </div></div>

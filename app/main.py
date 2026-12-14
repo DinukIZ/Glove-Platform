@@ -18,7 +18,7 @@ from .simulator import Simulator
 from .topology import ACTUATOR_METRICS, CAMERA_METRICS, DEFECT_CLASSES, EDGE_METRICS, PLC_METRICS, PROCESS_PARAMS
 
 STATIC = Path(__file__).resolve().parent.parent / "static"
-app = FastAPI(title="ItZorix Industrial AI Platform — Lalan Rubbers", version="1.0")
+app = FastAPI(title="itZorix Industrial AI Platform", version="1.0")
 STARTED = time.time()
 
 sim: Simulator
@@ -416,11 +416,11 @@ def suggestions():
     return [
         "Which batches had gel oven temp deviation > 5°C and higher defect rates?",
         "Which assets are likely to fail in the next 7 days?",
-        "Why are defects rising on BIY-L03?",
+        "Why are defects rising on PTA-L03?",
         "Are any cameras offline or dropping frames?",
-        "Show edge device health at Katunayake",
+        "Show edge device health at Plant B",
         "What are the top defects in the last 24 hours?",
-        "Root cause for scum on KAT-L02",
+        "Root cause for scum on PTB-L02",
         "List open critical alarms",
     ]
 

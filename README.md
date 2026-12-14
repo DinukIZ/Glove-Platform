@@ -1,6 +1,6 @@
-# ItZorix Industrial AI Platform — Lalan Rubbers (localhost)
+# itZorix Industrial AI Platform (localhost)
 
-A local web app for the Manufacturing Intelligence Suite in the Lalan Rubbers proposal:
+A local web app for the Manufacturing Intelligence Suite in the client proposal:
 18 glove lines, 3 factories, 144 cameras, 24 Jetson AGX Orin edge devices, 27 PLCs and 96 servo rejection actuators.
 
 ## Run it
@@ -29,7 +29,7 @@ The first start fills the historian with 48 h of history (about 20 s). After tha
 
 ## How the assistant works (`app/rag.py`)
 
-1. **Entity linking**: finds lines (`BIY-L03`, "Biyagama line 3"), factories, device IDs, defect classes, process parameters and device types in the question.
+1. **Entity linking**: finds lines (`PTA-L03`, "Plant A line 3"), factories, device IDs, defect classes, process parameters and device types in the question.
 2. **Intent tools**: compute exact answers from the historian: batch deviation search (for example "gel oven temp deviation > 5 °C and higher defect rates"), asset risk and RUL, device health, defect statistics, root cause through the ontology (`ParameterType -INFLUENCES-> DefectClass -MITIGATED_BY-> CorrectiveAction`), and alarms.
 3. **Retrieval**: BM25 over a live corpus (graph fact sheets, line status, device health, alarms, domain knowledge), with graph expansion around the linked entities.
 4. **Generation**: set this under Configuration → Assistant:
@@ -45,14 +45,14 @@ The first start fills the historian with 48 h of history (about 20 s). After tha
 
 - `app/simulator.py` stands in for the real feeds. It produces process readings, glove counts, camera detections and device health, and includes these scenarios:
 
-  - BIY-L03 gel oven drifting hot
-  - KAT-L02 low dip-tank pH
-  - AWI-L02 chain overspeed
-  - AWI-L06-B-ACT2 servo wear
-  - BIY-L05 camera dropping frames
-  - KAT-L04-A Jetson overheating
-  - KAT-L01-B camera offline
-  - BIY-L07 in maintenance
+  - PTA-L03 gel oven drifting hot
+  - PTB-L02 low dip-tank pH
+  - PTC-L02 chain overspeed
+  - PTC-L06-B-ACT2 servo wear
+  - PTA-L05 camera dropping frames
+  - PTB-L04-A Jetson overheating
+  - PTB-L01-B camera offline
+  - PTA-L07 in maintenance
 
   To connect the real equipment, replace `Simulator.tick()` inputs with MQTT, OPC-UA or REST ingest from the Jetsons and PLCs. It writes to the same SQLite tables (`process`, `production`, `defects`, `health`, `alarms`).
 - `app/graph.py` is an embedded property graph saved to `data/graph.json`. To move to Neo4j, swap this module; the REST API stays the same.
