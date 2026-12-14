@@ -1,0 +1,116 @@
+{
+  "AWI-L01": {
+    "status": "running",
+    "mode": "inspect_reject",
+    "notes": [],
+    "product": "Nitrile examination glove"
+  },
+  "AWI-L02": {
+    "status": "running",
+    "mode": "inspect_reject",
+    "notes": [],
+    "product": "Nitrile examination glove"
+  },
+  "AWI-L03": {
+    "status": "running",
+    "mode": "inspect_reject",
+    "notes": [],
+    "product": "Latex examination glove"
+  },
+  "AWI-L04": {
+    "status": "running",
+    "mode": "inspect_reject",
+    "notes": [],
+    "product": "Nitrile examination glove"
+  },
+  "AWI-L05": {
+    "status": "running",
+    "mode": "inspect_reject",
+    "notes": [],
+    "product": "Nitrile examination glove"
+  },
+  "AWI-L06": {
+    "status": "running",
+    "mode": "inspect_reject",
+    "notes": [],
+    "product": "Latex examination glove"
+  },
+  "AWI-L07": {
+    "status": "running",
+    "mode": "inspect_reject",
+    "notes": [],
+    "product": "Nitrile examination glove"
+  },
+  "KAT-L01": {
+    "status": "running",
+    "mode": "inspect_reject",
+    "notes": [],
+    "product": "Nitrile examination glove"
+  },
+  "KAT-L02": {
+    "status": "running",
+    "mode": "inspect_reject",
+    "notes": [],
+    "product": "Nitrile examination glove"
+  },
+  "KAT-L03": {
+    "status": "running",
+    "mode": "inspect_reject",
+    "notes": [],
+    "product": "Latex examination glove"
+  },
+  "KAT-L04": {
+    "status": "running",
+    "mode": "inspect_reject",
+    "notes": [],
+    "product": "Nitrile examination glove"
+  },
+  "BIY-L01": {
+    "status": "running",
+    "mode": "inspect_reject",
+    "notes": [],
+    "product": "Nitrile examination glove"
+  },
+  "BIY-L02": {
+    "status": "running",
+    "mode": "inspect_reject",
+    "notes": [],
+    "product": "Nitrile examination glove"
+  },
+  "BIY-L03": {
+    "status": "running",
+    "mode": "inspect_reject",
+    "notes": [],
+    "product": "Latex examination glove"
+  },
+  "BIY-L04": {
+    "status": "running",
+    "mode": "inspect_reject",
+    "notes": [],
+    "product": "Nitrile examination glove"
+  },
+  "BIY-L05": {
+    "status": "running",
+    "mode": "inspect_reject",
+    "notes": [],
+    "product": "Nitrile examination glove"
+  },
+  "BIY-L06": {
+    "status": "running",
+    "mode": "inspect_reject",
+    "notes": [],
+    "product": "Latex examination glove"
+  },
+  "BIY-L07": {
+    "status": "maintenance",
+    "mode": "inspect_reject",
+    "notes": [
+      {
+        "ts": 1790747827,
+        "text": "Planned former cleaning & chain inspection"
+      }
+    ],
+    "product": "Nitrile examination glove",
+    "_seeded": true
+  }
+}

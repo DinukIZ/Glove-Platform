@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ItZorix Industrial AI Platform · Lalan Rubbers</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='22' cy='12' r='6' fill='%234a93c4'/%3E%3Ccircle cx='12' cy='22' r='5' fill='%231f4e8c'/%3E%3Ccircle cx='8' cy='8' r='3' fill='%238595a8'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/css/app.css">
+  <script>try { const t = localStorage.getItem('itz-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+</head>
+<body>
+<div class="app">
+  <nav class="nav">
+    <div class="brandmark">
+      <svg class="logo" viewBox="0 0 40 40" aria-hidden="true">
+        <g stroke="#7fb3da" stroke-width="1.2" opacity=".8"><line x1="10" y1="9" x2="25" y2="15"/><line x1="25" y1="15" x2="33" y2="27"/><line x1="25" y1="15" x2="18" y2="31"/><line x1="18" y1="31" x2="33" y2="27"/><line x1="10" y1="9" x2="8" y2="24"/><line x1="8" y1="24" x2="18" y2="31"/></g>
+        <circle cx="10" cy="9" r="3" fill="#a9b6c6"/><circle cx="25" cy="15" r="6" fill="#4a93c4"/><circle cx="33" cy="27" r="3.2" fill="#4a93c4"/><circle cx="18" cy="31" r="4.4" fill="#5ea6d6"/><circle cx="8" cy="24" r="2.4" fill="#a9b6c6"/>
+      </svg>
+      <div><b>ItZorix</b><span>Industrial AI Platform</span></div>
+    </div>
+    <ul id="navlist">
+      <li><a href="#/overview" data-r="overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Overview</a></li>
+      <li><a href="#/config" data-r="config"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Configuration &amp; plans</a></li>
+      <li><a href="#/lines" data-r="lines"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h18M3 12h18M3 17h18"/><circle cx="7" cy="7" r="1.5" fill="currentColor"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><circle cx="17" cy="17" r="1.5" fill="currentColor"/></svg>Line management</a></li>
+      <li><a href="#/health" data-r="health"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg>System health</a></li>
+      <li><a href="#/pdm" data-r="pdm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="7" r="2.5"/><circle cx="12" cy="17" r="3"/><path d="M8 7l7.5 0M7.3 8.2l3.4 6.3M16.8 9.2l-3.3 5.4"/></svg>Predictive maintenance</a></li>
+      <li class="sub"><a href="#/pdm/assistant" data-r="pdm/assistant">Assistant (RAG)</a></li>
+      <li class="sub"><a href="#/pdm/graph" data-r="pdm/graph">Knowledge graph</a></li>
+      <li class="sub"><a href="#/pdm/risk" data-r="pdm/risk">Asset risk</a></li>
+    </ul>
+    <div class="foot">Lalan Rubbers (Pvt) Ltd<br>Katunayake · Biyagama · Seethawaka<br><span id="ver">v1.0 · localhost</span></div>
+  </nav>
+  <div class="main">
+    <div class="topbar">
+      <div class="crumb" id="crumb">Overview</div>
+      <div class="spacer"></div>
+      <span class="live" id="live"><i></i><span>Live</span></span>
+      <a class="btn sm" href="#/health" id="alarmbtn" title="Open alarms">Alarms <span class="pill plain s-critical" id="alarmcount">0</span></a>
+      <span class="small muted num" id="clock"></span>
+      <button class="btn sm ghost" id="theme" title="Toggle theme">Theme</button>
+    </div>
+    <div class="content" id="view"></div>
+  </div>
+</div>
+<div class="toasts" id="toasts"></div>
+<script src="/static/vendor/chart.umd.min.js"></script>
+<script src="/static/vendor/cytoscape.min.js"></script>
+<script src="/static/js/core.js"></script>
+<script src="/static/js/overview.js"></script>
+<script src="/static/js/config.js"></script>
+<script src="/static/js/lines.js"></script>
+<script src="/static/js/health.js"></script>
+<script src="/static/js/pdm.js"></script>
+<script>App.start();</script>
+</body>
+</html>
